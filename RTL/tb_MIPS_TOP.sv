@@ -20,7 +20,7 @@ module tb_MIPS_TOP;
         //repeat (2) @(posedge clk);
         //i_rst = 1'b1;
 
-        repeat (10) begin
+        repeat (30) begin
             @(posedge clk);
             #1 $display(
                 "pc=%h instr=%h s0=%h s1=%h s2=%h s3=%h s4=%h s5=%h",

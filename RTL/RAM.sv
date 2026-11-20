@@ -7,7 +7,7 @@ parameter depth = 3*1024
 (
 input logic clk,
 input logic wr_en,
-input logic [$clog2(depth)-1:0] address, //read or write
+input logic [31:0] address, //read or write
 input logic [31:0] wr_data, // words are 32 bits
 
 output logic [31:0] rd_data

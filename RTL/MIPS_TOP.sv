@@ -35,7 +35,7 @@ logic [31:0] instruction;
 
 ROM rom_inst(
 .instruction(instruction), //read data
-.address(next_program_out[31:2]) //read address //divided by 4 for byte addressability...
+.address(next_program_out[31:0] >> 2) //read address // Convert byte address to word index
 );
 
 
@@ -84,7 +84,7 @@ alu alu_inst(
 //data memory wires
 logic wr_en_mem;
 //logic [31:0] address_mem;
-logic [31:0] wr_data_mem;
+//logic [31:0] wr_data_mem;
 logic [31:0] rd_data_mem;
 
 RAM #(.depth(depth)) ram_inst
@@ -92,7 +92,7 @@ RAM #(.depth(depth)) ram_inst
 .clk(clk),
 .wr_en(wr_en_mem),
 .address(alu_result),
-.wr_data(wr_data_mem),
+.wr_data(rd_data2),
 .rd_data(rd_data_mem)
 );
 

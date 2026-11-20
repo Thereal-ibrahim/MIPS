@@ -13,7 +13,7 @@ output logic [31:0] instruction //read data
 logic [31:0] mem [0:depth-1];
 
 initial begin 
-    $readmemh("program.hex", mem);
+    $readmemh("C:/Users/DELL/Desktop/My Projects/MIPS/RTL/program.hex", mem);
 end
 
 assign instruction = mem[address];
