@@ -26,12 +26,13 @@ localparam j = 6'b000010;
 
 always_comb begin : OP_DECODER
     case(operation)
-        R_type: begin alu_src = 0 ; reg_wr = 1; branch =0 ; mem2reg = 0; reg_dest = 1; mem_wr = 0; jump = 0; alu_op = 10;  end
-        lw: begin alu_src = 1; reg_wr = 1; branch = 0; mem2reg = 1; reg_dest = 0; mem_wr = 0; jump = 0; alu_op = 00;  end
+        R_type: begin alu_src = 0 ; reg_wr = 1; branch =0 ; mem2reg = 0; reg_dest = 1; mem_wr = 0; jump = 0; alu_op = 2'b10;  end
+        lw: begin alu_src = 1; reg_wr = 1; branch = 0; mem2reg = 1; reg_dest = 0; mem_wr = 0; jump = 0; alu_op = 2'b00;  end
         sw: begin alu_src = 1; reg_wr = 0; branch = 0; mem2reg = 1'bx; reg_dest = 1'bx; mem_wr = 1; jump = 0; alu_op = 2'b00;  end
         beq: begin alu_src = 0; reg_wr = 0; branch = 1; mem2reg = 1'bx; reg_dest = 1'bx; mem_wr = 0; jump = 0; alu_op = 2'b01;  end
-        addi: begin alu_src = 1; reg_wr = 1; branch = 0; mem2reg = 0; reg_dest = 0; mem_wr = 0; jump = 0; alu_op = 00;  end
+        addi: begin alu_src = 1; reg_wr = 1; branch = 0; mem2reg = 0; reg_dest = 0; mem_wr = 0; jump = 0; alu_op = 2'b00;  end
         j: begin alu_src = 1'bx; reg_wr = 0; branch = 1'bx; mem2reg = 1'bx; reg_dest = 1'bx; mem_wr = 0; jump = 1; alu_op = 2'bxx;  end
+        default: begin alu_src = 0; reg_wr = 0; branch = 0; mem2reg = 0; reg_dest = 0; mem_wr = 0; jump = 0; alu_op = 2'b00;  end
     endcase
 end
 
