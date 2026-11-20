@@ -1,0 +1,11 @@
+`lw` and `sw` use `alu_op = 2'b00` to select addition because the ALU
+calculates the memory address by adding a base register to an immediate
+offset.
+
+Example:
+
+```text
+lw $t0, 4($t1)  -> address = $t1 + 4
+sw $t0, 4($t1)  -> address = $t1 + 4
+```
+////////////////////////////////////////////////////////////////////////////////////////////////

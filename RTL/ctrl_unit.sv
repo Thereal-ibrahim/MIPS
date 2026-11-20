@@ -1,0 +1,62 @@
+module ctrl_unit (
+
+input logic [5:0] operation, //31:26 from the instruction
+input logic [5:0] funct, //5:0 from the instruction
+output logic [2:0] alu_ctrl,
+output logic alu_src, // choosing if alu.src_b is straight from regfile.rd2 or the sign extended output
+output logic reg_wr, // write enable to register_file (up in load operations)
+output logic branch, //goes into an AND gate with the Zero flag from the alu
+output logic mem2reg, //input to mux to choose if the data written to the regfile is from the memory or straight from the alu result
+output logic reg_dest, //input to mux to choose which bits of the instruction should be used for the destination address in the RegFile
+output logic mem_wr, // write enable to memory (up in store operations)
+output logic jump
+);
+
+logic [1:0] alu_op;  
+
+
+//Operations Values Parameterized
+localparam R_type = 6'b000000;
+localparam lw = 6'b100011;
+localparam sw = 6'b101011;
+localparam beq = 6'b000100;
+localparam addi = 6'b001000;
+localparam j = 6'b000010;
+
+
+always_comb begin : OP_DECODER
+    case(operation)
+        R_type: begin alu_src = 0 ; reg_wr = 1; branch =0 ; mem2reg = 0; reg_dest = 1; mem_wr = 0; jump = 0; alu_op = 10;  end
+        lw: begin alu_src = 1; reg_wr = 1; branch = 0; mem2reg = 1; reg_dest = 0; mem_wr = 0; jump = 0; alu_op = 00;  end
+        sw: begin alu_src = 1; reg_wr = 0; branch = 0; mem2reg = 1'bx; reg_dest = 1'bx; mem_wr = 1; jump = 0; alu_op = 2'b00;  end
+        beq: begin alu_src = 0; reg_wr = 0; branch = 1; mem2reg = 1'bx; reg_dest = 1'bx; mem_wr = 0; jump = 0; alu_op = 2'b01;  end
+        addi: begin alu_src = 1; reg_wr = 1; branch = 0; mem2reg = 0; reg_dest = 0; mem_wr = 0; jump = 0; alu_op = 00;  end
+        j: begin alu_src = 1'bx; reg_wr = 0; branch = 1'bx; mem2reg = 1'bx; reg_dest = 1'bx; mem_wr = 0; jump = 1; alu_op = 2'bxx;  end
+    endcase
+end
+
+
+
+//ALU_operation Values Parameterized
+localparam ADD = 3'b010;
+localparam SUB = 3'b110;
+localparam AND = 3'b000;
+localparam OR = 3'b001;
+localparam SLT = 3'b111;
+
+always_comb begin : ALU_DECODER
+    case({alu_op, funct})
+        8'b00_XXXXXX : alu_ctrl = ADD;
+        8'bX1_XXXXXX : alu_ctrl = SUB;
+        8'b1X_100000 : alu_ctrl = ADD;
+        8'b1X_100010 : alu_ctrl = SUB;
+        8'b1X_100100 : alu_ctrl = AND;
+        8'b1X_100101 : alu_ctrl = OR;
+        8'b1X_101010 : alu_ctrl = SLT;
+        default : alu_ctrl = ADD;
+    endcase
+end
+
+
+
+endmodule

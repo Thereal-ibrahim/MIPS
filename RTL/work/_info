@@ -1,0 +1,207 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\DELL\Desktop\Desktop\HU
+valu
+Z1 DXx6 sv_std 3 std 0 22 F[19LRNL:5;XmIFh[XOPn1
+Z2 I@MlK>hCXeRR9U6`_=UV^72
+Z3 V5HWS=d?C1H3SD<jJ@2;4W3
+Z4 !s105 alu_sv_unit
+S1
+Z5 dC:\Users\DELL\Desktop\My Projects\MIPS\RTL
+Z6 w1794508425
+Z7 8alu.sv
+Z8 Falu.sv
+L0 1
+Z9 OV;L;10.1d;51
+r1
+31
+Z10 o-sv -O0
+Z11 !s100 `1lO45UCRllL>iJT=6OCh2
+Z12 !s108 1795160032.680000
+Z13 !s107 alu.sv|
+Z14 !s90 -reportprogress|300|-sv|alu.sv|
+!i10b 1
+!s85 0
+!s101 -O0
+vctrl_unit
+R1
+Z15 I3n:dm?l<M4M3`QFjV0ao<0
+Z16 VmGf:Laa^lK]4F6kLjnLKb2
+Z17 !s105 ctrl_unit_sv_unit
+S1
+R5
+Z18 w1794930112
+Z19 8ctrl_unit.sv
+Z20 Fctrl_unit.sv
+L0 1
+R9
+r1
+31
+R10
+Z21 !s100 En=KRc_IRAFAi[AfY54Zn2
+Z22 !s108 1795160032.760000
+Z23 !s107 ctrl_unit.sv|
+Z24 !s90 -reportprogress|300|-sv|ctrl_unit.sv|
+!i10b 1
+!s85 0
+!s101 -O0
+vinstruction_ptr
+R1
+Z25 I0S=X[^hjlCMTkfL3^8D[?0
+Z26 V:E<^h8X_0]]3agU^AVcE21
+Z27 !s105 instruction_ptr_sv_unit
+S1
+R5
+Z28 w1795110106
+Z29 8instruction_ptr.sv
+Z30 Finstruction_ptr.sv
+L0 1
+R9
+r1
+31
+R10
+Z31 !s100 lLYdD1C=P:>eoFBEfmDSn2
+Z32 !s108 1795160032.832000
+Z33 !s107 instruction_ptr.sv|
+Z34 !s90 -reportprogress|300|-sv|instruction_ptr.sv|
+!i10b 1
+!s85 0
+!s101 -O0
+vMIPS_TOP
+R1
+Z35 I9?LI2J^ne0A3_HN<9?OBL1
+Z36 Vc=^T74j5DPTlaV0R=2czE0
+Z37 !s105 MIPS_TOP_sv_unit
+S1
+R5
+Z38 w1795110259
+Z39 8MIPS_TOP.sv
+Z40 FMIPS_TOP.sv
+L0 1
+R9
+r1
+31
+R10
+Z41 n@m@i@p@s_@t@o@p
+!i10b 1
+Z42 !s100 `K>Z^l39YG:mzf2DgV]H43
+!s85 0
+Z43 !s108 1795160033.190000
+Z44 !s107 MIPS_TOP.sv|
+Z45 !s90 -reportprogress|300|-sv|MIPS_TOP.sv|
+!s101 -O0
+vRAM
+R1
+Z46 I^70`P]Cfb@6<3cJfZi>6`1
+Z47 V;?=Z9lQ^nJ^@81UJZA2LU2
+Z48 !s105 RAM_sv_unit
+S1
+R5
+Z49 w1794537262
+Z50 8RAM.sv
+Z51 FRAM.sv
+L0 4
+R9
+r1
+31
+R10
+Z52 n@r@a@m
+Z53 !s100 TUELC[MW0o1n4O@9YPm1l2
+Z54 !s108 1795160032.900000
+Z55 !s107 RAM.sv|
+Z56 !s90 -reportprogress|300|-sv|RAM.sv|
+!i10b 1
+!s85 0
+!s101 -O0
+vregister_file
+R1
+Z57 IKANJTW2P1N4IQ22`3WWg`0
+Z58 VmEnma>mcC=gcgKAR>d<Z_3
+Z59 !s105 register_file_sv_unit
+S1
+R5
+Z60 w1795068207
+Z61 8register_file.sv
+Z62 Fregister_file.sv
+L0 1
+R9
+r1
+31
+R10
+Z63 !s100 TWKogQi`dk62cYP8^:ic:1
+Z64 !s108 1795160033.050000
+Z65 !s107 register_file.sv|
+Z66 !s90 -reportprogress|300|-sv|register_file.sv|
+!i10b 1
+!s85 0
+!s101 -O0
+vROM
+R1
+Z67 I616na0`2[0d;0fId?cniV0
+Z68 VP?Hl6<:6dBDjiX?6iFg]N2
+Z69 !s105 ROM_sv_unit
+S1
+R5
+Z70 w1795107920
+Z71 8ROM.sv
+Z72 FROM.sv
+L0 2
+R9
+r1
+31
+R10
+Z73 n@r@o@m
+Z74 !s100 =S<nzU7f1W;EgWB15^gW[0
+Z75 !s108 1795160032.970000
+Z76 !s107 ROM.sv|
+Z77 !s90 -reportprogress|300|-sv|ROM.sv|
+!i10b 1
+!s85 0
+!s101 -O0
+vsign_ext
+R1
+Z78 ITTghZYf4M1j8m8W0Oj`8I3
+Z79 VgI9OzRbK[57M<6UiELHNi1
+Z80 !s105 sign_ext_sv_unit
+S1
+R5
+Z81 w1794937575
+Z82 8sign_ext.sv
+Z83 Fsign_ext.sv
+L0 1
+R9
+r1
+31
+R10
+Z84 !s100 h@88Jei6kogfiU8hVgEMY0
+Z85 !s108 1795160033.110000
+Z86 !s107 sign_ext.sv|
+Z87 !s90 -reportprogress|300|-sv|sign_ext.sv|
+!i10b 1
+!s85 0
+!s101 -O0
+vtb_MIPS_TOP
+R1
+!i10b 1
+!s100 4dRBGPiiDf0G``79Oo`Ma3
+IUKn=gNbZ9Ua8Ag@4N1?b:2
+Z88 V>Hn@eKABfFa>WI=6iA[;>0
+Z89 !s105 tb_MIPS_TOP_sv_unit
+S1
+R5
+Z90 w1795110318
+8tb_MIPS_TOP.sv
+Ftb_MIPS_TOP.sv
+L0 3
+R9
+r1
+!s85 0
+31
+!s108 1795160033.318000
+!s107 tb_MIPS_TOP.sv|
+!s90 -reportprogress|300|-sv|tb_MIPS_TOP.sv|
+!s101 -O0
+R10
+Z91 ntb_@m@i@p@s_@t@o@p
