@@ -1,0 +1,57 @@
+{C:/Users/DELL/Desktop/My Projects/MIPS/RTL/MIPS_TOP.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/MIPS_TOP.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module MIPS_TOP
+
+Top level modules:
+	MIPS_TOP
+
+} {} {}} {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/instruction_ptr.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/instruction_ptr.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module instruction_ptr
+
+Top level modules:
+	instruction_ptr
+
+} {} {}} {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/tb_MIPS_TOP.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/tb_MIPS_TOP.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module tb_MIPS_TOP
+
+Top level modules:
+	tb_MIPS_TOP
+
+} {} {}} {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/register_file.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/register_file.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module register_file
+
+Top level modules:
+	register_file
+
+} {} {}} {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/RAM.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/RAM.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module RAM
+
+Top level modules:
+	RAM
+
+} {} {}} {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/sign_ext.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/sign_ext.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module sign_ext
+
+Top level modules:
+	sign_ext
+
+} {} {}} {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/ROM.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/ROM.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module ROM
+
+Top level modules:
+	ROM
+
+} {} {}} {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/alu.sv} {1 {vlog -work work -sv {C:/Users/DELL/Desktop/My Projects/MIPS/RTL/alu.sv}
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module alu
+
+Top level modules:
+	alu
+
+} {} {}}

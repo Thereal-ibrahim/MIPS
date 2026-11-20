@@ -45,14 +45,14 @@ localparam OR = 3'b001;
 localparam SLT = 3'b111;
 
 always_comb begin : ALU_DECODER
-    case({alu_op, funct})
-        8'b00_XXXXXX : alu_ctrl = ADD;
-        8'bX1_XXXXXX : alu_ctrl = SUB;
-        8'b1X_100000 : alu_ctrl = ADD;
-        8'b1X_100010 : alu_ctrl = SUB;
-        8'b1X_100100 : alu_ctrl = AND;
-        8'b1X_100101 : alu_ctrl = OR;
-        8'b1X_101010 : alu_ctrl = SLT;
+    casez({alu_op, funct})
+        8'b00_?????? : alu_ctrl = ADD;
+        8'b?1_?????? : alu_ctrl = SUB;
+        8'b1?_100000 : alu_ctrl = ADD;
+        8'b1?_100010 : alu_ctrl = SUB;
+        8'b1?_100100 : alu_ctrl = AND;
+        8'b1?_100101 : alu_ctrl = OR;
+        8'b1?_101010 : alu_ctrl = SLT;
         default : alu_ctrl = ADD;
     endcase
 end
