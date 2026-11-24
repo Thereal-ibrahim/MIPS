@@ -118,7 +118,7 @@ logic [5:0] funct;
 logic alu_src;
 //logic reg_wr
 logic branch;
-logic mem2reg;
+logic reg_wr_sel;
 logic reg_dest;
 //logic mem_wr
 logic jump;
@@ -133,7 +133,7 @@ ctrl_unit ctrl_inst(
 .alu_src(alu_src),
 .reg_wr(wr_en_reg),
 .branch(branch),
-.mem2reg(mem2reg),
+.reg_wr_sel(reg_wr_sel),
 .reg_dest(reg_dest),
 .mem_wr(wr_en_mem),
 .jump(jump)
@@ -151,7 +151,7 @@ assign next_program_in = jump
                        : instr_ptr_src ? instr_ptr_branch : program_p4;
 assign src_b = alu_src ? s_ext_imm : rd_data2;
 assign wr_addr = reg_dest ? instruction[15:11] : instruction[20:16];
-assign wr_data = mem2reg ? rd_data_mem : alu_result; 
+assign wr_data = reg_wr_sel ? rd_data_mem : alu_result; 
 assign operation = instruction[31:26];
 assign funct = instruction[5:0];
 
