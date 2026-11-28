@@ -44,7 +44,7 @@ ROM rom_inst(
 //logic [4:0] rd_addr1, rd_addr2;
 logic [31:0] rd_data1, rd_data2;
 logic [4:0] wr_addr;
-logic [31:0] wr_data;
+logic [31:0] wr_data_reg;
 logic wr_en_reg;
 
 
@@ -118,14 +118,16 @@ logic [5:0] funct;
 logic alu_src;
 //logic reg_wr
 logic branch;
-logic reg_wr_sel;
+logic [2:0] reg_wr_sel;
 logic reg_dest;
 //logic mem_wr
 logic jump;
 
 
 //.port(wire)
-
+logic hi_wr;
+logic lo_wr;
+logic [1:0] hi_src, lo_src;
 ctrl_unit ctrl_inst(
 .operation(operation),
 .funct(funct),
@@ -136,9 +138,59 @@ ctrl_unit ctrl_inst(
 .reg_wr_sel(reg_wr_sel),
 .reg_dest(reg_dest),
 .mem_wr(wr_en_mem),
-.jump(jump)
+.jump(jump),
+.hi_wr(hi_wr),
+.lo_wr(lo_wr),
+.hi_src(hi_src),
+.lo_src(lo_src)
 );
 
+
+
+
+
+logic [31:0] hi_reg_in;
+logic [31:0] lo_reg_in;
+logic [31:0] hi_reg_out;
+logic [31:0] lo_reg_out;
+
+logic [31:0] mul_hi_out;
+logic [31:0] mul_lo_out;
+logic [31:0] div_hi_out;
+logic [31:0] div_lo_out;
+
+
+mult_unit mult_inst(
+.src_a_mul(rd_data1),
+.src_b_mul(rd_data2),
+.mul_hi_out(mul_hi_out),
+.mul_lo_out(mul_lo_out)
+);
+
+div_unit div_inst(
+.src_a_div(rd_data1),
+.src_b_div(rd_data2),
+.div_hi_out(div_hi_out),
+.div_lo_out(div_lo_out)
+);
+
+// hi/lo src---> 0 for mul, 1 for div, 2 for reg
+assign hi_reg_in = (hi_src == 'b00) ? mul_hi_out : (hi_src == 'b01) ? div_hi_out : rd_data1;
+assign lo_reg_in = (lo_src == 'b00) ? mul_lo_out : (lo_src == 'b01) ? div_lo_out : rd_data1;
+
+hi_lo_reg hi_reg_inst(
+.clk(clk),
+.hi_lo_in(hi_reg_in),
+.hi_lo_wr(hi_wr),
+.hi_lo_out()
+);
+
+hi_lo_reg lo_reg_inst(
+.clk(clk),
+.hi_lo_in(lo_reg_in),
+.hi_lo_wr(lo_wr),
+.hi_lo_out()
+);
 
 
 
@@ -151,7 +203,7 @@ assign next_program_in = jump
                        : instr_ptr_src ? instr_ptr_branch : program_p4;
 assign src_b = alu_src ? s_ext_imm : rd_data2;
 assign wr_addr = reg_dest ? instruction[15:11] : instruction[20:16];
-assign wr_data = reg_wr_sel ? rd_data_mem : alu_result; 
+assign wr_data_reg = (reg_wr_sel == 'b000)  ? alu_result : (reg_wr_sel == 'b001) ? rd_data_mem : (reg_wr_sel == 'b010) ? hi_reg_out : (reg_wr_sel == 'b011) ? lo_reg_out : (reg_wr_sel == 'b100) ? mul_lo_out : 32'd0; 
 assign operation = instruction[31:26];
 assign funct = instruction[5:0];
 
