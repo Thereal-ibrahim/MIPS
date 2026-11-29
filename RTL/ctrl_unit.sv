@@ -16,7 +16,7 @@ output logic hi_wr,
 output logic lo_wr,
 output logic div,
 output logic [1:0] hi_src,
-output logic [1:0] lo_src,
+output logic [1:0] lo_src
 );
 
 logic [1:0] alu_op;  

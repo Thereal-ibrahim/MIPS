@@ -20,18 +20,24 @@ module tb_MIPS_TOP;
         //repeat (2) @(posedge clk);
         //i_rst = 1'b1;
 
-        repeat (30) begin
+        repeat (20) begin
             @(posedge clk);
             #1 $display(
-                "pc=%h instr=%h s0=%h s1=%h s2=%h s3=%h s4=%h s5=%h",
+                "pc=%h instr=%h t0=%h t1=%h t2=%h t3=%h t4=%h t5=%h t6=%h t7=%h s0=%h s1=%h hi=%h lo=%h",
                 dut.next_program_out,
                 dut.instruction,
+                dut.reg_file_inst.regs[8],
+                dut.reg_file_inst.regs[9],
+                dut.reg_file_inst.regs[10],
+                dut.reg_file_inst.regs[11],
+                dut.reg_file_inst.regs[12],
+                dut.reg_file_inst.regs[13],
+                dut.reg_file_inst.regs[14],
+                dut.reg_file_inst.regs[15],
                 dut.reg_file_inst.regs[16],
                 dut.reg_file_inst.regs[17],
-                dut.reg_file_inst.regs[18],
-                dut.reg_file_inst.regs[19],
-                dut.reg_file_inst.regs[20],
-                dut.reg_file_inst.regs[21]
+                dut.hi_reg_inst.hi_lo_out,
+                dut.lo_reg_inst.hi_lo_out
             );
         end
 

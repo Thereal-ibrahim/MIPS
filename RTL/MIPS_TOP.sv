@@ -56,7 +56,7 @@ register_file reg_file_inst(
 .rd_data1(rd_data1), //src_a for alu
 .rd_data2(rd_data2),
 .wr_addr(wr_addr),
-.wr_data(wr_data),
+.wr_data(wr_data_reg),
 .wr_en(wr_en_reg)
 );
 
@@ -182,14 +182,14 @@ hi_lo_reg hi_reg_inst(
 .clk(clk),
 .hi_lo_in(hi_reg_in),
 .hi_lo_wr(hi_wr),
-.hi_lo_out()
+.hi_lo_out(hi_reg_out)
 );
 
 hi_lo_reg lo_reg_inst(
 .clk(clk),
 .hi_lo_in(lo_reg_in),
 .hi_lo_wr(lo_wr),
-.hi_lo_out()
+.hi_lo_out(lo_reg_out)
 );
 
 
