@@ -66,7 +66,7 @@ register_file reg_file_inst(
 //alu wires
 //logic [31:0] src_a;
 logic [31:0] src_b;
-logic [2:0] alu_ctrl;
+logic [3:0] alu_ctrl;
 logic Z_flag;
 logic [31:0] alu_result;
 
@@ -114,9 +114,7 @@ sign_ext sign_ext_inst(
 //ctrl_unit wires
 logic [5:0] operation;
 logic [5:0] funct;
-//logic [2:0] alu_ctrl;
 logic alu_src;
-//logic reg_wr
 logic branch;
 logic [2:0] reg_wr_sel;
 logic reg_dest;
@@ -127,7 +125,10 @@ logic jump;
 //.port(wire)
 logic hi_wr;
 logic lo_wr;
-logic [1:0] hi_src, lo_src;
+logic [2:0] hi_lo_src;
+logic is_unsigned;
+logic is_clz;
+
 ctrl_unit ctrl_inst(
 .operation(operation),
 .funct(funct),
@@ -141,8 +142,10 @@ ctrl_unit ctrl_inst(
 .jump(jump),
 .hi_wr(hi_wr),
 .lo_wr(lo_wr),
-.hi_src(hi_src),
-.lo_src(lo_src)
+.hi_lo_src(hi_lo_src),
+.is_unsigned(is_unsigned),
+.is_clz(is_clz)
+
 );
 
 
@@ -174,9 +177,6 @@ div_unit div_inst(
 .div_lo_out(div_lo_out)
 );
 
-// hi/lo src---> 0 for mul, 1 for div, 2 for reg
-assign hi_reg_in = (hi_src == 'b00) ? mul_hi_out : (hi_src == 'b01) ? div_hi_out : rd_data1;
-assign lo_reg_in = (lo_src == 'b00) ? mul_lo_out : (lo_src == 'b01) ? div_lo_out : rd_data1;
 
 hi_lo_reg hi_reg_inst(
 .clk(clk),
@@ -192,6 +192,55 @@ hi_lo_reg lo_reg_inst(
 .hi_lo_out(lo_reg_out)
 );
 
+logic [31:0] mulu_hi_out;
+logic [31:0] mulu_lo_out;
+logic [63:0] product;
+assign product = is_unsigned ? {mulu_hi_out, mulu_lo_out} : {mul_hi_out, mul_lo_out}; 
+logic [63:0] adder_out;
+
+adder_64bit adder_64bit_inst(
+.a(product),
+.b({hi_reg_out, lo_reg_out}),
+.sum(adder_out)
+);
+
+
+logic [63:0] sub_out;
+sub_64bit sub_64bit_inst(
+.a({hi_reg_out, lo_reg_out}),
+.b(product),
+.diff(sub_out)
+);
+
+
+multu_unit multu_unit_inst(
+.src_a_mulu(rd_data1),
+.src_b_mulu(rd_data2),
+.mulu_hi_out(mulu_hi_out),
+.mulu_lo_out(mulu_lo_out)
+);
+
+
+logic [5:0] count;
+cloz_unit cloz_unit_inst(
+.data_in(rd_data1),
+.is_clz(is_clz),
+.count(count)
+);
+
+
+// hi/lo src---> 0 for mul, 1 for div, 2 for reg, 3 for adder_out, 4 for sub_out
+localparam MUL2HILO = 3'b000;
+localparam DIV2HILO = 3'b001;
+localparam REG2HILO = 3'b010;
+localparam ADD2HILO = 3'b011;
+localparam SUB2HILO = 3'b100;
+
+
+assign hi_reg_in = (hi_lo_src == MUL2HILO) ? product[63:32] : (hi_lo_src == DIV2HILO) ? div_hi_out : (hi_lo_src == REG2HILO) ? rd_data1 : (hi_lo_src == ADD2HILO) ? adder_out[63:32] : (hi_lo_src == SUB2HILO) ? sub_out[63:32] : 32'b0;
+assign lo_reg_in = (hi_lo_src == MUL2HILO) ? product[31:0] : (hi_lo_src == DIV2HILO) ? div_lo_out : (hi_lo_src == REG2HILO) ? rd_data1 : (hi_lo_src == ADD2HILO) ? adder_out[31:0] : (hi_lo_src == SUB2HILO) ? sub_out[31:0] : 32'b0;
+
+
 
 
 
@@ -203,9 +252,22 @@ assign next_program_in = jump
                        : instr_ptr_src ? instr_ptr_branch : program_p4;
 assign src_b = alu_src ? s_ext_imm : rd_data2;
 assign wr_addr = reg_dest ? instruction[15:11] : instruction[20:16];
-assign wr_data_reg = (reg_wr_sel == 'b000)  ? alu_result : (reg_wr_sel == 'b001) ? rd_data_mem : (reg_wr_sel == 'b010) ? hi_reg_out : (reg_wr_sel == 'b011) ? lo_reg_out : (reg_wr_sel == 'b100) ? mul_lo_out : 32'd0; 
+
+//reg_wr_sel parameteruized
+localparam ALU2REG = 3'b000;
+localparam MEM2REG = 3'b001;
+localparam HI2REG = 3'b010;
+localparam LO2REG = 3'b011;
+localparam MUL2REG = 3'b100;
+localparam CLZ2REG = 3'b101;
+
+assign wr_data_reg = (reg_wr_sel == ALU2REG)  ? alu_result : (reg_wr_sel == MEM2REG) ? rd_data_mem : (reg_wr_sel == HI2REG) ? hi_reg_out : (reg_wr_sel == LO2REG) ? lo_reg_out : (reg_wr_sel == MUL2REG) ? mul_lo_out : (reg_wr_sel == CLZ2REG) ? {26'b0, count} : 32'd0; 
 assign operation = instruction[31:26];
 assign funct = instruction[5:0];
+
+
+
+
 
 
 
