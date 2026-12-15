@@ -11,6 +11,8 @@ vlog -sv sign_ext.sv
 vlog -sv mult_unit.sv
 vlog -sv multu_unit.sv
 vlog -sv div_unit.sv
+vlog -sv divu_unit.sv
+vlog -sv shift_unit.sv
 vlog -sv hi_lo_reg.sv
 vlog -sv adder_64bit.sv
 vlog -sv sub_64bit.sv
@@ -20,5 +22,4 @@ vlog -sv tb_MIPS_TOP.sv
 
 vsim -voptargs="+acc" work.tb_MIPS_TOP
 
-add wave -position insertpoint sim:/tb_MIPS_TOP/dut/*
 run -all

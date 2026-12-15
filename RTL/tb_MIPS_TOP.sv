@@ -20,20 +20,19 @@ module tb_MIPS_TOP;
         //repeat (2) @(posedge clk);
         //i_rst = 1'b1;
 
-        repeat (165) begin
+        repeat (500) begin
             @(posedge clk);
             #1 $display(
-                "pc=%h instr=%h t0=%h t1=%h t2=%h k0=%h fp=%0d v0=%h v1=%h t7=%h hi=%h lo=%h",
+                "pc=%h instr=%h k0=%h fp=%0d wr_en=%b wr_addr=%0d wr_data=%h s6=%h ra=%h hi=%h lo=%h",
                 dut.next_program_out,
                 dut.instruction,
-                dut.reg_file_inst.regs[8],    // t0
-                dut.reg_file_inst.regs[9],    // t1
-                dut.reg_file_inst.regs[10],   // t2
-                dut.reg_file_inst.regs[26],   // k0 (expected value of the current test)
-                dut.reg_file_inst.regs[30],   // fp (0 = no failures so far)
-                dut.reg_file_inst.regs[2],    // v0
-                dut.reg_file_inst.regs[3],    // v1
-                dut.reg_file_inst.regs[15],   // t7
+                dut.reg_file_inst.regs[26],   // k0: expected value of the current test
+                dut.reg_file_inst.regs[30],   // fp: 0 = no failure so far
+                dut.wr_en_reg_gated,          // is a register written this cycle?
+                dut.wr_addr,                  // which register
+                dut.wr_data_reg,              // what value
+                dut.reg_file_inst.regs[22],   // s6: flag used by the branch tests
+                dut.reg_file_inst.regs[31],   // ra: the link address in the jal/jalr/bgezal tests
                 dut.hi_reg_inst.hi_lo_out,
                 dut.lo_reg_inst.hi_lo_out
             );
