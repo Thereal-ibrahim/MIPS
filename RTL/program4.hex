@@ -1,0 +1,485 @@
+20080019 // 0x000: addi $t0, $0, 25
+20090007 // 0x004: addi $t1, $0, 7
+200affff // 0x008: addi $t2, $0, -1
+11080001 // 0x00c: beq  $t0, $t0, +1   # taken: skips next
+20020bad // 0x010: addi $v0, $0, 2989
+11090001 // 0x014: beq  $t0, $t1, +1   # not taken
+2003600d // 0x018: addi $v1, $0, 24589
+08000009 // 0x01c: j    0x24         # skips next
+200f0bad // 0x020: addi $t7, $0, 2989
+ac080010 // 0x024: sw   $t0, 0x10($0)
+8c100010 // 0x028: lw   $s0, 0x10($0)
+201a0019 // 0x02c: addi $k0, $0, 25
+121a0001 // 0x030: beq  $s0, $k0, +1   # test 1: pass -> skip next
+201e0001 // 0x034: addi $fp, $0, 1  # test 1 FAILED
+01098820 // 0x038: add  $s1, $t0, $t1
+201a0020 // 0x03c: addi $k0, $0, 32
+123a0001 // 0x040: beq  $s1, $k0, +1   # test 2: pass -> skip next
+201e0002 // 0x044: addi $fp, $0, 2  # test 2 FAILED
+01099022 // 0x048: sub  $s2, $t0, $t1
+201a0012 // 0x04c: addi $k0, $0, 18
+125a0001 // 0x050: beq  $s2, $k0, +1   # test 3: pass -> skip next
+201e0003 // 0x054: addi $fp, $0, 3  # test 3 FAILED
+01499821 // 0x058: addu $s3, $t2, $t1
+201a0006 // 0x05c: addi $k0, $0, 6
+127a0001 // 0x060: beq  $s3, $k0, +1   # test 4: pass -> skip next
+201e0004 // 0x064: addi $fp, $0, 4  # test 4 FAILED
+0128a023 // 0x068: subu $s4, $t1, $t0
+201affee // 0x06c: addi $k0, $0, -18
+129a0001 // 0x070: beq  $s4, $k0, +1   # test 5: pass -> skip next
+201e0005 // 0x074: addi $fp, $0, 5  # test 5 FAILED
+0109a824 // 0x078: and  $s5, $t0, $t1
+201a0001 // 0x07c: addi $k0, $0, 1
+12ba0001 // 0x080: beq  $s5, $k0, +1   # test 6: pass -> skip next
+201e0006 // 0x084: addi $fp, $0, 6  # test 6 FAILED
+0109b025 // 0x088: or   $s6, $t0, $t1
+201a001f // 0x08c: addi $k0, $0, 31
+12da0001 // 0x090: beq  $s6, $k0, +1   # test 7: pass -> skip next
+201e0007 // 0x094: addi $fp, $0, 7  # test 7 FAILED
+0109b826 // 0x098: xor  $s7, $t0, $t1
+201a001e // 0x09c: addi $k0, $0, 30
+12fa0001 // 0x0a0: beq  $s7, $k0, +1   # test 8: pass -> skip next
+201e0008 // 0x0a4: addi $fp, $0, 8  # test 8 FAILED
+01095827 // 0x0a8: nor  $t3, $t0, $t1
+201affe0 // 0x0ac: addi $k0, $0, -32
+117a0001 // 0x0b0: beq  $t3, $k0, +1   # test 9: pass -> skip next
+201e0009 // 0x0b4: addi $fp, $0, 9  # test 9 FAILED
+0149602a // 0x0b8: slt  $t4, $t2, $t1
+201a0001 // 0x0bc: addi $k0, $0, 1
+119a0001 // 0x0c0: beq  $t4, $k0, +1   # test 10: pass -> skip next
+201e000a // 0x0c4: addi $fp, $0, 10  # test 10 FAILED
+200d0063 // 0x0c8: addi $t5, $0, 99
+0149682b // 0x0cc: sltu $t5, $t2, $t1
+201a0000 // 0x0d0: addi $k0, $0, 0
+11ba0001 // 0x0d4: beq  $t5, $k0, +1   # test 11: pass -> skip next
+201e000b // 0x0d8: addi $fp, $0, 11  # test 11 FAILED
+012a702b // 0x0dc: sltu $t6, $t1, $t2
+201a0001 // 0x0e0: addi $k0, $0, 1
+11da0001 // 0x0e4: beq  $t6, $k0, +1   # test 12: pass -> skip next
+201e000c // 0x0e8: addi $fp, $0, 12  # test 12 FAILED
+20180063 // 0x0ec: addi $t8, $0, 99
+0109c02a // 0x0f0: slt  $t8, $t0, $t1
+201a0000 // 0x0f4: addi $k0, $0, 0
+131a0001 // 0x0f8: beq  $t8, $k0, +1   # test 13: pass -> skip next
+201e000d // 0x0fc: addi $fp, $0, 13  # test 13 FAILED
+01090018 // 0x100: mult $t0, $t1
+00002012 // 0x104: mflo $a0
+201a00af // 0x108: addi $k0, $0, 175
+109a0001 // 0x10c: beq  $a0, $k0, +1   # test 14: pass -> skip next
+201e000e // 0x110: addi $fp, $0, 14  # test 14 FAILED
+20050063 // 0x114: addi $a1, $0, 99
+00002810 // 0x118: mfhi $a1
+201a0000 // 0x11c: addi $k0, $0, 0
+10ba0001 // 0x120: beq  $a1, $k0, +1   # test 15: pass -> skip next
+201e000f // 0x124: addi $fp, $0, 15  # test 15 FAILED
+010a0018 // 0x128: mult $t0, $t2
+00003012 // 0x12c: mflo $a2
+201affe7 // 0x130: addi $k0, $0, -25
+10da0001 // 0x134: beq  $a2, $k0, +1   # test 16: pass -> skip next
+201e0010 // 0x138: addi $fp, $0, 16  # test 16 FAILED
+00003810 // 0x13c: mfhi $a3
+201affff // 0x140: addi $k0, $0, -1
+10fa0001 // 0x144: beq  $a3, $k0, +1   # test 17: pass -> skip next
+201e0011 // 0x148: addi $fp, $0, 17  # test 17 FAILED
+0109001a // 0x14c: div  $t0, $t1
+0000c812 // 0x150: mflo $t9
+201a0003 // 0x154: addi $k0, $0, 3
+133a0001 // 0x158: beq  $t9, $k0, +1   # test 18: pass -> skip next
+201e0012 // 0x15c: addi $fp, $0, 18  # test 18 FAILED
+00000810 // 0x160: mfhi $at
+201a0004 // 0x164: addi $k0, $0, 4
+103a0001 // 0x168: beq  $at, $k0, +1   # test 19: pass -> skip next
+201e0013 // 0x16c: addi $fp, $0, 19  # test 19 FAILED
+010a0019 // 0x170: multu$t0, $t2
+00002810 // 0x174: mfhi $a1
+201a0018 // 0x178: addi $k0, $0, 24
+10ba0001 // 0x17c: beq  $a1, $k0, +1   # test 20: pass -> skip next
+201e0014 // 0x180: addi $fp, $0, 20  # test 20 FAILED
+00003012 // 0x184: mflo $a2
+201affe7 // 0x188: addi $k0, $0, -25
+10da0001 // 0x18c: beq  $a2, $k0, +1   # test 21: pass -> skip next
+201e0015 // 0x190: addi $fp, $0, 21  # test 21 FAILED
+201bfffe // 0x194: addi $k1, $0, -2
+015b001b // 0x198: divu $t2, $k1
+00003812 // 0x19c: mflo $a3
+201a0001 // 0x1a0: addi $k0, $0, 1
+10fa0001 // 0x1a4: beq  $a3, $k0, +1   # test 22: pass -> skip next
+201e0016 // 0x1a8: addi $fp, $0, 22  # test 22 FAILED
+00002010 // 0x1ac: mfhi $a0
+201a0001 // 0x1b0: addi $k0, $0, 1
+109a0001 // 0x1b4: beq  $a0, $k0, +1   # test 23: pass -> skip next
+201e0017 // 0x1b8: addi $fp, $0, 23  # test 23 FAILED
+201b1111 // 0x1bc: addi $k1, $0, 4369
+03600011 // 0x1c0: mthi $k1
+201b2222 // 0x1c4: addi $k1, $0, 8738
+03600013 // 0x1c8: mtlo $k1
+0000e010 // 0x1cc: mfhi $gp
+201a1111 // 0x1d0: addi $k0, $0, 4369
+139a0001 // 0x1d4: beq  $gp, $k0, +1   # test 24: pass -> skip next
+201e0018 // 0x1d8: addi $fp, $0, 24  # test 24 FAILED
+0000e812 // 0x1dc: mflo $sp
+201a2222 // 0x1e0: addi $k0, $0, 8738
+13ba0001 // 0x1e4: beq  $sp, $k0, +1   # test 25: pass -> skip next
+201e0019 // 0x1e8: addi $fp, $0, 25  # test 25 FAILED
+710a0000 // 0x1ec: madd $t0, $t2
+0000f810 // 0x1f0: mfhi $ra
+201a1111 // 0x1f4: addi $k0, $0, 4369
+13fa0001 // 0x1f8: beq  $ra, $k0, +1   # test 26: pass -> skip next
+201e001a // 0x1fc: addi $fp, $0, 26  # test 26 FAILED
+00002012 // 0x200: mflo $a0
+201a2209 // 0x204: addi $k0, $0, 8713
+109a0001 // 0x208: beq  $a0, $k0, +1   # test 27: pass -> skip next
+201e001b // 0x20c: addi $fp, $0, 27  # test 27 FAILED
+710a0001 // 0x210: maddu$t0, $t2
+00002810 // 0x214: mfhi $a1
+201a112a // 0x218: addi $k0, $0, 4394
+10ba0001 // 0x21c: beq  $a1, $k0, +1   # test 28: pass -> skip next
+201e001c // 0x220: addi $fp, $0, 28  # test 28 FAILED
+00003012 // 0x224: mflo $a2
+201a21f0 // 0x228: addi $k0, $0, 8688
+10da0001 // 0x22c: beq  $a2, $k0, +1   # test 29: pass -> skip next
+201e001d // 0x230: addi $fp, $0, 29  # test 29 FAILED
+710a0004 // 0x234: msub $t0, $t2
+00003810 // 0x238: mfhi $a3
+201a112a // 0x23c: addi $k0, $0, 4394
+10fa0001 // 0x240: beq  $a3, $k0, +1   # test 30: pass -> skip next
+201e001e // 0x244: addi $fp, $0, 30  # test 30 FAILED
+0000c812 // 0x248: mflo $t9
+201a2209 // 0x24c: addi $k0, $0, 8713
+133a0001 // 0x250: beq  $t9, $k0, +1   # test 31: pass -> skip next
+201e001f // 0x254: addi $fp, $0, 31  # test 31 FAILED
+710a0005 // 0x258: msubu$t0, $t2
+00000810 // 0x25c: mfhi $at
+201a1111 // 0x260: addi $k0, $0, 4369
+103a0001 // 0x264: beq  $at, $k0, +1   # test 32: pass -> skip next
+201e0020 // 0x268: addi $fp, $0, 32  # test 32 FAILED
+0000e012 // 0x26c: mflo $gp
+201a2222 // 0x270: addi $k0, $0, 8738
+139a0001 // 0x274: beq  $gp, $k0, +1   # test 33: pass -> skip next
+201e0021 // 0x278: addi $fp, $0, 33  # test 33 FAILED
+71097002 // 0x27c: mul  $t6, $t0, $t1
+201a00af // 0x280: addi $k0, $0, 175
+11da0001 // 0x284: beq  $t6, $k0, +1   # test 34: pass -> skip next
+201e0022 // 0x288: addi $fp, $0, 34  # test 34 FAILED
+710a6802 // 0x28c: mul  $t5, $t0, $t2
+201affe7 // 0x290: addi $k0, $0, -25
+11ba0001 // 0x294: beq  $t5, $k0, +1   # test 35: pass -> skip next
+201e0023 // 0x298: addi $fp, $0, 35  # test 35 FAILED
+0000e810 // 0x29c: mfhi $sp
+201a1111 // 0x2a0: addi $k0, $0, 4369
+13ba0001 // 0x2a4: beq  $sp, $k0, +1   # test 36: pass -> skip next
+201e0024 // 0x2a8: addi $fp, $0, 36  # test 36 FAILED
+0000f812 // 0x2ac: mflo $ra
+201a2222 // 0x2b0: addi $k0, $0, 8738
+13fa0001 // 0x2b4: beq  $ra, $k0, +1   # test 37: pass -> skip next
+201e0025 // 0x2b8: addi $fp, $0, 37  # test 37 FAILED
+201b00ff // 0x2bc: addi $k1, $0, 255
+7375a820 // 0x2c0: clz  $s5, $k1
+201a0018 // 0x2c4: addi $k0, $0, 24
+12ba0001 // 0x2c8: beq  $s5, $k0, +1   # test 38: pass -> skip next
+201e0026 // 0x2cc: addi $fp, $0, 38  # test 38 FAILED
+7016b020 // 0x2d0: clz  $s6, $zero
+201a0020 // 0x2d4: addi $k0, $0, 32
+12da0001 // 0x2d8: beq  $s6, $k0, +1   # test 39: pass -> skip next
+201e0027 // 0x2dc: addi $fp, $0, 39  # test 39 FAILED
+20170063 // 0x2e0: addi $s7, $0, 99
+7157b820 // 0x2e4: clz  $s7, $t2
+201a0000 // 0x2e8: addi $k0, $0, 0
+12fa0001 // 0x2ec: beq  $s7, $k0, +1   # test 40: pass -> skip next
+201e0028 // 0x2f0: addi $fp, $0, 40  # test 40 FAILED
+201bff00 // 0x2f4: addi $k1, $0, -256
+736b5821 // 0x2f8: clo  $t3, $k1
+201a0018 // 0x2fc: addi $k0, $0, 24
+117a0001 // 0x300: beq  $t3, $k0, +1   # test 41: pass -> skip next
+201e0029 // 0x304: addi $fp, $0, 41  # test 41 FAILED
+714c6021 // 0x308: clo  $t4, $t2
+201a0020 // 0x30c: addi $k0, $0, 32
+119a0001 // 0x310: beq  $t4, $k0, +1   # test 42: pass -> skip next
+201e002a // 0x314: addi $fp, $0, 42  # test 42 FAILED
+200d0063 // 0x318: addi $t5, $0, 99
+700d6821 // 0x31c: clo  $t5, $zero
+201a0000 // 0x320: addi $k0, $0, 0
+11ba0001 // 0x324: beq  $t5, $k0, +1   # test 43: pass -> skip next
+201e002b // 0x328: addi $fp, $0, 43  # test 43 FAILED
+25100064 // 0x32c: addiu$s0, $t0, 0x64
+201a007d // 0x330: addi $k0, $0, 125
+121a0001 // 0x334: beq  $s0, $k0, +1   # test 44: pass -> skip next
+201e002c // 0x338: addi $fp, $0, 44  # test 44 FAILED
+20110063 // 0x33c: addi $s1, $0, 99
+25510001 // 0x340: addiu$s1, $t2, 1
+201a0000 // 0x344: addi $k0, $0, 0
+123a0001 // 0x348: beq  $s1, $k0, +1   # test 45: pass -> skip next
+201e002d // 0x34c: addi $fp, $0, 45  # test 45 FAILED
+29520000 // 0x350: slti $s2, $t2, 0
+201a0001 // 0x354: addi $k0, $0, 1
+125a0001 // 0x358: beq  $s2, $k0, +1   # test 46: pass -> skip next
+201e002e // 0x35c: addi $fp, $0, 46  # test 46 FAILED
+20130063 // 0x360: addi $s3, $0, 99
+2913000a // 0x364: slti $s3, $t0, 0xa
+201a0000 // 0x368: addi $k0, $0, 0
+127a0001 // 0x36c: beq  $s3, $k0, +1   # test 47: pass -> skip next
+201e002f // 0x370: addi $fp, $0, 47  # test 47 FAILED
+20140063 // 0x374: addi $s4, $0, 99
+2d540001 // 0x378: sltiu$s4, $t2, 1
+201a0000 // 0x37c: addi $k0, $0, 0
+129a0001 // 0x380: beq  $s4, $k0, +1   # test 48: pass -> skip next
+201e0030 // 0x384: addi $fp, $0, 48  # test 48 FAILED
+0009b100 // 0x388: sll  $s6, $t1, 4
+201a0070 // 0x38c: addi $k0, $0, 112
+12da0001 // 0x390: beq  $s6, $k0, +1   # test 49: pass -> skip next
+201e0031 // 0x394: addi $fp, $0, 49  # test 49 FAILED
+000abf02 // 0x398: srl  $s7, $t2, 28
+201a000f // 0x39c: addi $k0, $0, 15
+12fa0001 // 0x3a0: beq  $s7, $k0, +1   # test 50: pass -> skip next
+201e0032 // 0x3a4: addi $fp, $0, 50  # test 50 FAILED
+000a5f03 // 0x3a8: sra  $t3, $t2, 28
+201affff // 0x3ac: addi $k0, $0, -1
+117a0001 // 0x3b0: beq  $t3, $k0, +1   # test 51: pass -> skip next
+201e0033 // 0x3b4: addi $fp, $0, 51  # test 51 FAILED
+201bff00 // 0x3b8: addi $k1, $0, -256
+001b6103 // 0x3bc: sra  $t4, $k1, 4
+201afff0 // 0x3c0: addi $k0, $0, -16
+119a0001 // 0x3c4: beq  $t4, $k0, +1   # test 52: pass -> skip next
+201e0034 // 0x3c8: addi $fp, $0, 52  # test 52 FAILED
+201b0003 // 0x3cc: addi $k1, $0, 3
+03696804 // 0x3d0: sllv $t5, $t1, $k1
+201a0038 // 0x3d4: addi $k0, $0, 56
+11ba0001 // 0x3d8: beq  $t5, $k0, +1   # test 53: pass -> skip next
+201e0035 // 0x3dc: addi $fp, $0, 53  # test 53 FAILED
+201b001c // 0x3e0: addi $k1, $0, 28
+036a7006 // 0x3e4: srlv $t6, $t2, $k1
+201a000f // 0x3e8: addi $k0, $0, 15
+11da0001 // 0x3ec: beq  $t6, $k0, +1   # test 54: pass -> skip next
+201e0036 // 0x3f0: addi $fp, $0, 54  # test 54 FAILED
+036ac007 // 0x3f4: srav $t8, $t2, $k1
+201affff // 0x3f8: addi $k0, $0, -1
+131a0001 // 0x3fc: beq  $t8, $k0, +1   # test 55: pass -> skip next
+201e0037 // 0x400: addi $fp, $0, 55  # test 55 FAILED
+201b0001 // 0x404: addi $k1, $0, 1
+001bdc00 // 0x408: sll  $k1, $k1, 16
+2f75ffff // 0x40c: sltiu$s5, $k1, -1
+201a0001 // 0x410: addi $k0, $0, 1
+12ba0001 // 0x414: beq  $s5, $k0, +1   # test 56: pass -> skip next
+201e0038 // 0x418: addi $fp, $0, 56  # test 56 FAILED
+3c101234 // 0x41c: lui  $s0, $zero, 0x1234
+201a1234 // 0x420: addi $k0, $0, 4660
+001ad400 // 0x424: sll  $k0, $k0, 16
+20010000 // 0x428: addi $at, $0, 0
+00010a00 // 0x42c: sll  $at, $at, 8
+20210000 // 0x430: addi $at, $at, 0
+0341d020 // 0x434: add  $k0, $k0, $at
+121a0001 // 0x438: beq  $s0, $k0, +1   # test 57: pass -> skip next
+201e0039 // 0x43c: addi $fp, $0, 57  # test 57 FAILED
+201b000f // 0x440: addi $k1, $0, 15
+3771ff80 // 0x444: ori  $s1, $k1, 0xff80
+201a0000 // 0x448: addi $k0, $0, 0
+001ad400 // 0x44c: sll  $k0, $k0, 16
+200100ff // 0x450: addi $at, $0, 255
+00010a00 // 0x454: sll  $at, $at, 8
+2021008f // 0x458: addi $at, $at, 143
+0341d020 // 0x45c: add  $k0, $k0, $at
+123a0001 // 0x460: beq  $s1, $k0, +1   # test 58: pass -> skip next
+201e003a // 0x464: addi $fp, $0, 58  # test 58 FAILED
+201b00f0 // 0x468: addi $k1, $0, 240
+3372ff80 // 0x46c: andi $s2, $k1, 0xff80
+201a0080 // 0x470: addi $k0, $0, 128
+125a0001 // 0x474: beq  $s2, $k0, +1   # test 59: pass -> skip next
+201e003b // 0x478: addi $fp, $0, 59  # test 59 FAILED
+3b73ffff // 0x47c: xori $s3, $k1, 0xffff
+201a0000 // 0x480: addi $k0, $0, 0
+001ad400 // 0x484: sll  $k0, $k0, 16
+200100ff // 0x488: addi $at, $0, 255
+00010a00 // 0x48c: sll  $at, $at, 8
+2021000f // 0x490: addi $at, $at, 15
+0341d020 // 0x494: add  $k0, $k0, $at
+127a0001 // 0x498: beq  $s3, $k0, +1   # test 60: pass -> skip next
+201e003c // 0x49c: addi $fp, $0, 60  # test 60 FAILED
+3c148000 // 0x4a0: lui  $s4, $zero, 0x8000
+201a8000 // 0x4a4: addi $k0, $0, -32768
+001ad400 // 0x4a8: sll  $k0, $k0, 16
+20010000 // 0x4ac: addi $at, $0, 0
+00010a00 // 0x4b0: sll  $at, $at, 8
+20210000 // 0x4b4: addi $at, $at, 0
+0341d020 // 0x4b8: add  $k0, $k0, $at
+129a0001 // 0x4bc: beq  $s4, $k0, +1   # test 61: pass -> skip next
+201e003d // 0x4c0: addi $fp, $0, 61  # test 61 FAILED
+3c1523b8 // 0x4c4: lui  $s5, $zero, 0x23b8
+36b5f000 // 0x4c8: ori  $s5, $s5, 0xf000
+201a23b8 // 0x4cc: addi $k0, $0, 9144
+001ad400 // 0x4d0: sll  $k0, $k0, 16
+200100f0 // 0x4d4: addi $at, $0, 240
+00010a00 // 0x4d8: sll  $at, $at, 8
+20210000 // 0x4dc: addi $at, $at, 0
+0341d020 // 0x4e0: add  $k0, $k0, $at
+12ba0001 // 0x4e4: beq  $s5, $k0, +1   # test 62: pass -> skip next
+201e003e // 0x4e8: addi $fp, $0, 62  # test 62 FAILED
+20160000 // 0x4ec: addi $s6, $0, 0
+15090001 // 0x4f0: bne  $t0, $t1, +1
+20160001 // 0x4f4: addi $s6, $0, 1
+201a0000 // 0x4f8: addi $k0, $0, 0
+12da0001 // 0x4fc: beq  $s6, $k0, +1   # test 63: pass -> skip next
+201e003f // 0x500: addi $fp, $0, 63  # test 63 FAILED
+20160000 // 0x504: addi $s6, $0, 0
+15080001 // 0x508: bne  $t0, $t0, +1
+20160001 // 0x50c: addi $s6, $0, 1
+201a0001 // 0x510: addi $k0, $0, 1
+12da0001 // 0x514: beq  $s6, $k0, +1   # test 64: pass -> skip next
+201e0040 // 0x518: addi $fp, $0, 64  # test 64 FAILED
+20160000 // 0x51c: addi $s6, $0, 0
+19400001 // 0x520: blez $t2, +1
+20160001 // 0x524: addi $s6, $0, 1
+201a0000 // 0x528: addi $k0, $0, 0
+12da0001 // 0x52c: beq  $s6, $k0, +1   # test 65: pass -> skip next
+201e0041 // 0x530: addi $fp, $0, 65  # test 65 FAILED
+20160000 // 0x534: addi $s6, $0, 0
+18000001 // 0x538: blez $zero, +1
+20160001 // 0x53c: addi $s6, $0, 1
+201a0000 // 0x540: addi $k0, $0, 0
+12da0001 // 0x544: beq  $s6, $k0, +1   # test 66: pass -> skip next
+201e0042 // 0x548: addi $fp, $0, 66  # test 66 FAILED
+20160000 // 0x54c: addi $s6, $0, 0
+19000001 // 0x550: blez $t0, +1
+20160001 // 0x554: addi $s6, $0, 1
+201a0001 // 0x558: addi $k0, $0, 1
+12da0001 // 0x55c: beq  $s6, $k0, +1   # test 67: pass -> skip next
+201e0043 // 0x560: addi $fp, $0, 67  # test 67 FAILED
+20160000 // 0x564: addi $s6, $0, 0
+1d000001 // 0x568: bgtz $t0, +1
+20160001 // 0x56c: addi $s6, $0, 1
+201a0000 // 0x570: addi $k0, $0, 0
+12da0001 // 0x574: beq  $s6, $k0, +1   # test 68: pass -> skip next
+201e0044 // 0x578: addi $fp, $0, 68  # test 68 FAILED
+20160000 // 0x57c: addi $s6, $0, 0
+1c000001 // 0x580: bgtz $zero, +1
+20160001 // 0x584: addi $s6, $0, 1
+201a0001 // 0x588: addi $k0, $0, 1
+12da0001 // 0x58c: beq  $s6, $k0, +1   # test 69: pass -> skip next
+201e0045 // 0x590: addi $fp, $0, 69  # test 69 FAILED
+20160000 // 0x594: addi $s6, $0, 0
+1d400001 // 0x598: bgtz $t2, +1
+20160001 // 0x59c: addi $s6, $0, 1
+201a0001 // 0x5a0: addi $k0, $0, 1
+12da0001 // 0x5a4: beq  $s6, $k0, +1   # test 70: pass -> skip next
+201e0046 // 0x5a8: addi $fp, $0, 70  # test 70 FAILED
+20160000 // 0x5ac: addi $s6, $0, 0
+05400001 // 0x5b0: bltz $t2, +1
+20160001 // 0x5b4: addi $s6, $0, 1
+201a0000 // 0x5b8: addi $k0, $0, 0
+12da0001 // 0x5bc: beq  $s6, $k0, +1   # test 71: pass -> skip next
+201e0047 // 0x5c0: addi $fp, $0, 71  # test 71 FAILED
+20160000 // 0x5c4: addi $s6, $0, 0
+04000001 // 0x5c8: bltz $zero, +1
+20160001 // 0x5cc: addi $s6, $0, 1
+201a0001 // 0x5d0: addi $k0, $0, 1
+12da0001 // 0x5d4: beq  $s6, $k0, +1   # test 72: pass -> skip next
+201e0048 // 0x5d8: addi $fp, $0, 72  # test 72 FAILED
+20160000 // 0x5dc: addi $s6, $0, 0
+05000001 // 0x5e0: bltz $t0, +1
+20160001 // 0x5e4: addi $s6, $0, 1
+201a0001 // 0x5e8: addi $k0, $0, 1
+12da0001 // 0x5ec: beq  $s6, $k0, +1   # test 73: pass -> skip next
+201e0049 // 0x5f0: addi $fp, $0, 73  # test 73 FAILED
+20160000 // 0x5f4: addi $s6, $0, 0
+04010001 // 0x5f8: bgez $zero, +1
+20160001 // 0x5fc: addi $s6, $0, 1
+201a0000 // 0x600: addi $k0, $0, 0
+12da0001 // 0x604: beq  $s6, $k0, +1   # test 74: pass -> skip next
+201e004a // 0x608: addi $fp, $0, 74  # test 74 FAILED
+20160000 // 0x60c: addi $s6, $0, 0
+05010001 // 0x610: bgez $t0, +1
+20160001 // 0x614: addi $s6, $0, 1
+201a0000 // 0x618: addi $k0, $0, 0
+12da0001 // 0x61c: beq  $s6, $k0, +1   # test 75: pass -> skip next
+201e004b // 0x620: addi $fp, $0, 75  # test 75 FAILED
+20160000 // 0x624: addi $s6, $0, 0
+05410001 // 0x628: bgez $t2, +1
+20160001 // 0x62c: addi $s6, $0, 1
+201a0001 // 0x630: addi $k0, $0, 1
+12da0001 // 0x634: beq  $s6, $k0, +1   # test 76: pass -> skip next
+201e004c // 0x638: addi $fp, $0, 76  # test 76 FAILED
+201f0063 // 0x63c: addi $ra, $0, 99
+20160000 // 0x640: addi $s6, $0, 0
+05010001 // 0x644: bgez $t0, +1
+20160001 // 0x648: addi $s6, $0, 1
+201a0000 // 0x64c: addi $k0, $0, 0
+12da0001 // 0x650: beq  $s6, $k0, +1   # test 77: pass -> skip next
+201e004d // 0x654: addi $fp, $0, 77  # test 77 FAILED
+201a0063 // 0x658: addi $k0, $0, 99
+13fa0001 // 0x65c: beq  $ra, $k0, +1   # test 78: pass -> skip next
+201e004e // 0x660: addi $fp, $0, 78  # test 78 FAILED
+201f0063 // 0x664: addi $ra, $0, 99
+20160000 // 0x668: addi $s6, $0, 0
+05110001 // 0x66c: bgezal $t0, +1
+20160001 // 0x670: addi $s6, $0, 1
+201a0000 // 0x674: addi $k0, $0, 0
+12da0001 // 0x678: beq  $s6, $k0, +1   # test 79: pass -> skip next
+201e004f // 0x67c: addi $fp, $0, 79  # test 79 FAILED
+201a0670 // 0x680: addi $k0, $0, 1648
+13fa0001 // 0x684: beq  $ra, $k0, +1   # test 80: pass -> skip next
+201e0050 // 0x688: addi $fp, $0, 80  # test 80 FAILED
+201f0063 // 0x68c: addi $ra, $0, 99
+20160000 // 0x690: addi $s6, $0, 0
+05100001 // 0x694: bltzal $t0, +1  # not taken
+20160001 // 0x698: addi $s6, $0, 1
+201a0001 // 0x69c: addi $k0, $0, 1
+12da0001 // 0x6a0: beq  $s6, $k0, +1   # test 81: pass -> skip next
+201e0051 // 0x6a4: addi $fp, $0, 81  # test 81 FAILED
+201a0063 // 0x6a8: addi $k0, $0, 99
+13fa0001 // 0x6ac: beq  $ra, $k0, +1   # test 82: pass -> skip next
+201e0052 // 0x6b0: addi $fp, $0, 82  # test 82 FAILED
+201f0063 // 0x6b4: addi $ra, $0, 99
+20160000 // 0x6b8: addi $s6, $0, 0
+05500001 // 0x6bc: bltzal $t2, +1
+20160001 // 0x6c0: addi $s6, $0, 1
+201a0000 // 0x6c4: addi $k0, $0, 0
+12da0001 // 0x6c8: beq  $s6, $k0, +1   # test 83: pass -> skip next
+201e0053 // 0x6cc: addi $fp, $0, 83  # test 83 FAILED
+201a06c0 // 0x6d0: addi $k0, $0, 1728
+13fa0001 // 0x6d4: beq  $ra, $k0, +1   # test 84: pass -> skip next
+201e0054 // 0x6d8: addi $fp, $0, 84  # test 84 FAILED
+201f0063 // 0x6dc: addi $ra, $0, 99
+20160000 // 0x6e0: addi $s6, $0, 0
+05510001 // 0x6e4: bgezal $t2, +1  # not taken
+20160001 // 0x6e8: addi $s6, $0, 1
+201a0001 // 0x6ec: addi $k0, $0, 1
+12da0001 // 0x6f0: beq  $s6, $k0, +1   # test 85: pass -> skip next
+201e0055 // 0x6f4: addi $fp, $0, 85  # test 85 FAILED
+201a0063 // 0x6f8: addi $k0, $0, 99
+13fa0001 // 0x6fc: beq  $ra, $k0, +1   # test 86: pass -> skip next
+201e0056 // 0x700: addi $fp, $0, 86  # test 86 FAILED
+20170000 // 0x704: addi $s7, $0, 0
+0c0001c4 // 0x708: jal  0x710
+080001c6 // 0x70c: j    0x718         # return lands here
+2017004d // 0x710: addi $s7, $0, 77
+03e00008 // 0x714: jr   $ra
+201a070c // 0x718: addi $k0, $0, 1804
+13fa0001 // 0x71c: beq  $ra, $k0, +1   # test 87: pass -> skip next
+201e0057 // 0x720: addi $fp, $0, 87  # test 87 FAILED
+201a004d // 0x724: addi $k0, $0, 77
+12fa0001 // 0x728: beq  $s7, $k0, +1   # test 88: pass -> skip next
+201e0058 // 0x72c: addi $fp, $0, 88  # test 88 FAILED
+20160000 // 0x730: addi $s6, $0, 0
+201b0740 // 0x734: addi $k1, $0, 1856
+0360f809 // 0x738: jalr $ra, $k1
+080001d2 // 0x73c: j    0x748
+20160058 // 0x740: addi $s6, $0, 88
+03e00008 // 0x744: jr   $ra
+201a073c // 0x748: addi $k0, $0, 1852
+13fa0001 // 0x74c: beq  $ra, $k0, +1   # test 89: pass -> skip next
+201e0059 // 0x750: addi $fp, $0, 89  # test 89 FAILED
+201a0058 // 0x754: addi $k0, $0, 88
+12da0001 // 0x758: beq  $s6, $k0, +1   # test 90: pass -> skip next
+201e005a // 0x75c: addi $fp, $0, 90  # test 90 FAILED
+20160000 // 0x760: addi $s6, $0, 0
+201b0770 // 0x764: addi $k1, $0, 1904
+0360a809 // 0x768: jalr $s5, $k1
+080001de // 0x76c: j    0x778
+20160059 // 0x770: addi $s6, $0, 89
+02a00008 // 0x774: jr   $s5
+201a076c // 0x778: addi $k0, $0, 1900
+12ba0001 // 0x77c: beq  $s5, $k0, +1   # test 91: pass -> skip next
+201e005b // 0x780: addi $fp, $0, 91  # test 91 FAILED
+201a0059 // 0x784: addi $k0, $0, 89
+12da0001 // 0x788: beq  $s6, $k0, +1   # test 92: pass -> skip next
+201e005c // 0x78c: addi $fp, $0, 92  # test 92 FAILED
+080001e4 // 0x790: j    0x790         # loop here (end of program)
